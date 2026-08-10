@@ -2022,6 +2022,8 @@ function aplicarLevasNosSelects() {
 function sincronizar() {
   return buscarLevasRemoto().then(function(remoto) {
     if (remoto === null) return; // sem internet/erro — mantém o que já está local
+    var atual = lerLevas();
+    if (JSON.stringify(remoto) === JSON.stringify(atual)) return; // nada mudou — não mexe no DOM (evita recarregar os players em reprodução)
     salvarLevas(remoto);
     aplicarLevasNosSelects();
     renderLevasBriefing();
