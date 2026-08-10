@@ -1989,7 +1989,7 @@ function lfHeaders(extra) {
   return h;
 }
 function buscarLevasRemoto() {
-  return fetch(LF_SUPABASE_URL + "?select=num,leva", { headers: lfHeaders({}) })
+  return fetch(LF_SUPABASE_URL + "?select=num,leva&order=num", { headers: lfHeaders({}) })
     .then(function(r) { return r.json(); })
     .then(function(rows) {
       var o = {};
@@ -2019,11 +2019,19 @@ function aplicarLevasNosSelects() {
     aplicarCorSelect(sel, l);
   });
 }
+function levasIguais(a, b) {
+  var ka = Object.keys(a), kb = Object.keys(b);
+  if (ka.length !== kb.length) return false;
+  for (var i = 0; i < ka.length; i++) {
+    if (a[ka[i]] !== b[ka[i]]) return false;
+  }
+  return true;
+}
 function sincronizar() {
   return buscarLevasRemoto().then(function(remoto) {
     if (remoto === null) return; // sem internet/erro — mantém o que já está local
     var atual = lerLevas();
-    if (JSON.stringify(remoto) === JSON.stringify(atual)) return; // nada mudou — não mexe no DOM (evita recarregar os players em reprodução)
+    if (levasIguais(remoto, atual)) return; // nada mudou de verdade — não mexe no DOM (evita recarregar os players em reprodução)
     salvarLevas(remoto);
     aplicarLevasNosSelects();
     renderLevasBriefing();
@@ -2069,6 +2077,9 @@ function mudarLeva(sel) {
   op.then(sincronizar);
 }
 function renderLevasBriefing() {
+  // Atualização diferencial: nunca recria um card que já existe e não mudou de leva
+  // (recriar destrói o iframe do Instagram e reinicia o vídeo — por isso NÃO usamos
+  // cont.innerHTML para tudo de uma vez, só para partes que genuinamente mudaram).
   var levas = lerLevas();
   var porLeva = {};
   Object.keys(levas).forEach(function(n) {
@@ -2077,27 +2088,61 @@ function renderLevasBriefing() {
   });
   var numsLevas = Object.keys(porLeva).sort(function(a, b) { return parseInt(a) - parseInt(b); });
   var cont = document.getElementById("levas-container");
+
   if (!numsLevas.length) {
-    cont.innerHTML = '<em class="semleva">Nenhum vídeo com leva definida ainda. Vá em "🎬 Banco de vídeos" e escolha a leva de cada um.</em>';
+    if (!cont.querySelector(".semleva")) {
+      cont.innerHTML = '<em class="semleva">Nenhum vídeo com leva definida ainda. Vá em "🎬 Banco de vídeos" e escolha a leva de cada um.</em>';
+    }
     return;
   }
-  cont.innerHTML = numsLevas.map(function(l) {
-    var nums = porLeva[l].sort(function(a, b) { return parseInt(a) - parseInt(b); });
-    return '<h3 class="selsub" style="color:' + corDaLeva(l) + '">📦 Leva ' + l + ' <span>(' + nums.length + ' vídeo' + (nums.length > 1 ? "s" : "") + ')</span></h3>' +
-      '<button class="fbtn" onclick="copiarLeva(\'' + l + '\')">📋 Copiar Leva ' + l + '</button>' +
-      '<div class="grid" id="levagrid-' + l + '"></div>';
-  }).join("");
+  if (cont.querySelector(".semleva")) cont.innerHTML = "";
+
+  // remove seções de levas que não têm mais nenhum vídeo
+  Array.prototype.slice.call(cont.querySelectorAll(".levasecao")).forEach(function(sec) {
+    if (numsLevas.indexOf(sec.dataset.leva) === -1) sec.remove();
+  });
+
   numsLevas.forEach(function(l) {
     var nums = porLeva[l].sort(function(a, b) { return parseInt(a) - parseInt(b); });
-    var gridEl = document.getElementById("levagrid-" + l);
-    nums.forEach(function(n) {
+    var sec = cont.querySelector('.levasecao[data-leva="' + l + '"]');
+    if (!sec) {
+      sec = document.createElement("div");
+      sec.className = "levasecao";
+      sec.dataset.leva = l;
+      sec.innerHTML = '<h3 class="selsub" style="color:' + corDaLeva(l) + '">📦 Leva ' + l + ' <span class="levacount"></span></h3>' +
+        '<button class="fbtn" onclick="copiarLeva(\'' + l + '\')">📋 Copiar Leva ' + l + '</button>' +
+        '<div class="grid" id="levagrid-' + l + '"></div>';
+      cont.appendChild(sec);
+    }
+    sec.querySelector(".levacount").textContent = "(" + nums.length + " vídeo" + (nums.length > 1 ? "s" : "") + ")";
+    var gridEl = sec.querySelector(".grid");
+
+    nums.forEach(function(n, idx) {
+      // se o card desse vídeo já existe em QUALQUER leva do painel, reaproveita (preserva o iframe)
+      var existente = cont.querySelector('.card[data-num="' + n + '"]');
+      if (existente) {
+        var selExistente = existente.querySelector(".leva-select");
+        if (selExistente) { selExistente.value = l; aplicarCorSelect(selExistente, l); }
+        if (gridEl.children[idx] !== existente) gridEl.insertBefore(existente, gridEl.children[idx] || null);
+        return;
+      }
       var original = document.querySelector('#view-banco .card[data-num="' + n + '"]');
       if (!original) return;
       var clone = original.cloneNode(true);
       var selClone = clone.querySelector(".leva-select");
       if (selClone) { selClone.value = l; aplicarCorSelect(selClone, l); }
-      gridEl.appendChild(clone);
+      gridEl.insertBefore(clone, gridEl.children[idx] || null);
     });
+
+    // remove do grid os cards que sobraram e não deveriam mais estar nessa leva
+    Array.prototype.slice.call(gridEl.children).forEach(function(child) {
+      if (nums.indexOf(child.dataset.num) === -1) child.remove();
+    });
+  });
+
+  // reordena as seções pela ordem numérica das levas
+  numsLevas.forEach(function(l) {
+    cont.appendChild(cont.querySelector('.levasecao[data-leva="' + l + '"]'));
   });
 }
 function copiarLeva(l) {
