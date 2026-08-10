@@ -2097,11 +2097,14 @@ function renderLevasBriefing() {
   }
   if (cont.querySelector(".semleva")) cont.innerHTML = "";
 
-  // remove seções de levas que não têm mais nenhum vídeo
-  Array.prototype.slice.call(cont.querySelectorAll(".levasecao")).forEach(function(sec) {
-    if (numsLevas.indexOf(sec.dataset.leva) === -1) sec.remove();
+  // 1) remove só os cards de vídeos que perderam TODA leva (nunca os que só mudaram de leva —
+  // esses serão movidos, não recriados, no passo 2 — mover não reinicia o player)
+  Array.prototype.slice.call(cont.querySelectorAll(".card[data-num]")).forEach(function(card) {
+    if (!levas[card.dataset.num]) card.remove();
   });
 
+  // 2) garante a seção de cada leva e move/cria cada card no lugar certo (nunca recria um card
+  // que já existe em algum lugar do painel — só faz cloneNode se ele nunca existiu ali)
   numsLevas.forEach(function(l) {
     var nums = porLeva[l].sort(function(a, b) { return parseInt(a) - parseInt(b); });
     var sec = cont.querySelector('.levasecao[data-leva="' + l + '"]');
@@ -2133,14 +2136,15 @@ function renderLevasBriefing() {
       if (selClone) { selClone.value = l; aplicarCorSelect(selClone, l); }
       gridEl.insertBefore(clone, gridEl.children[idx] || null);
     });
-
-    // remove do grid os cards que sobraram e não deveriam mais estar nessa leva
-    Array.prototype.slice.call(gridEl.children).forEach(function(child) {
-      if (nums.indexOf(child.dataset.num) === -1) child.remove();
-    });
   });
 
-  // reordena as seções pela ordem numérica das levas
+  // 3) só agora remove seções de levas que não existem mais — nesse ponto já estão vazias,
+  // pois qualquer card que ainda tinha leva válida já foi movido para fora delas no passo 2
+  Array.prototype.slice.call(cont.querySelectorAll(".levasecao")).forEach(function(sec) {
+    if (numsLevas.indexOf(sec.dataset.leva) === -1) sec.remove();
+  });
+
+  // 4) reordena as seções pela ordem numérica das levas
   numsLevas.forEach(function(l) {
     cont.appendChild(cont.querySelector('.levasecao[data-leva="' + l + '"]'));
   });
