@@ -46,8 +46,8 @@
   .legenda { display: flex; gap: 14px; flex-wrap: wrap; font-size: .78rem; color: #8a6d55; margin: -6px 0 16px; }
   .legenda span { background: #fff; border: 1px solid #e8dccc; border-radius: 8px; padding: 4px 10px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
-  .card { background: #fff; border: 1px solid #e8dccc; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 1px 4px rgba(107,63,29,.06); }
-  .card.off { opacity: .6; }
+  .card, .ccard { background: #fff; border: 1px solid #e8dccc; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 1px 4px rgba(107,63,29,.06); }
+  .card.off, .ccard.off { opacity: .6; }
   .cardhead { padding: 12px 14px 4px; font-size: 1rem; }
   .num { font-weight: 800; color: #b8862d; margin-right: 4px; }
   .nome { font-weight: 700; }
@@ -73,6 +73,21 @@
   .selnota { font-size: .82rem; color: #8a6d55; margin-bottom: 10px; }
   .selsub { font-size: 1rem; margin: 20px 0 8px; }
   .semleva { color: #8a6d55; font-style: italic; }
+  .decup { margin-top: 10px; border-top: 2px dashed #e8dccc; padding-top: 10px; font-size: .85rem; display: flex; flex-direction: column; gap: 8px; }
+  .decup.pendente { color: #8a6d55; font-style: italic; padding: 12px 14px; }
+  .decuptable { width: 100%; border-collapse: collapse; font-size: .8rem; }
+  .decuptable th { background: #f5ebdf; color: #6b3f1d; padding: 5px 8px; text-align: left; border: 1px solid #e8dccc; }
+  .decuptable td { border: 1px solid #e8dccc; padding: 5px 8px; vertical-align: top; }
+  .prodadapt { background: #fdf3e0; border-radius: 8px; padding: 8px 10px; }
+  .checklist-dia { background: #f0f7f1; border-radius: 8px; padding: 8px 10px; }
+  .estacoes-box { background: #fff; border: 2px solid #b8862d; border-radius: 14px; padding: 16px 20px; margin-bottom: 16px; }
+  .estacoes-box h4 { color: #b8862d; margin-bottom: 10px; }
+  .estacao { margin-bottom: 12px; font-size: .87rem; }
+  .estacao b { color: #6b3f1d; }
+  .estsub { color: #8a6d55; font-size: .8rem; }
+  .estacao ul { margin: 4px 0 0 18px; }
+  ol.ordemgrav { font-size: .87rem; background: #f5ebdf; border-radius: 8px; padding: 10px 12px 10px 30px; margin-top: 4px; }
+  p.ordemgrav { margin-top: 8px; }
   footer { text-align: center; margin-top: 50px; font-size: .85rem; color: #8a6d55; }
 </style>
 </head>
@@ -87,6 +102,7 @@
 <nav class="toc">
   <button class="vtab active" data-view="view-briefing">📋 Briefing</button>
   <button class="vtab" data-view="view-banco">🎬 Banco de vídeos</button>
+  <button class="vtab" data-view="view-creator">🎥 Briefing para o Creator</button>
 </nav>
 
 <div class="view active" id="view-briefing">
@@ -1918,6 +1934,674 @@
 </section>
 </div>
 
+<div class="view" id="view-creator">
+<div class="box">
+  <h2>🎥 Briefing técnico para quem vai filmar</h2>
+  <p>Organizado pelas mesmas Levas da seção 5 do Briefing. Cada vídeo mostra o vídeo de referência, o ambiente, os elementos em cena, a decupagem take a take e o checklist do dia — pronto pra mandar o link direto pra quem vai gravar. Vídeos sem decupagem técnica ainda aparecem com o vídeo de referência e o mecanismo; a decupagem é feita conforme a leva entra em produção.</p>
+</div>
+<div id="creator-container"><em class="semleva">Nenhuma leva definida ainda.</em></div>
+</div>
+
+<div id="creator-source" style="display:none"><div class="ccard" data-tipo="Autoral" data-num="1">
+  <div class="cardhead"><span class="num">#1</span> <span class="nome">Assalto encenado que poupa só os cookies</span></div>
+  <div class="badges"><span class="badge" style="color:#b8862d;background:#fdf3e0">Tipo 2 · Autoral</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/crumblverse/" target="_blank" rel="noopener">@crumblverse</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DYAF7YKu_Sf/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Assaltante libera bens, mas briga para recuperar só a caixa de cookies — prioridade invertida</p>
+    <a class="iglink" href="https://www.instagram.com/p/DYAF7YKu_Sf/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Autoral" data-num="2">
+  <div class="cardhead"><span class="num">#2</span> <span class="nome">Cliente &quot;sem dinheiro&quot; quando o prato farto chega</span></div>
+  <div class="badges"><span class="badge" style="color:#b8862d;background:#fdf3e0">Tipo 2 · Autoral</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/afrikanakitchen/" target="_blank" rel="noopener">@afrikanakitchen</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DWoWhTcDQ1Q/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Contraste entre fala (só posso pagar pouco) e fartura real do prato entregue</p>
+    <a class="iglink" href="https://www.instagram.com/p/DWoWhTcDQ1Q/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Autoral" data-num="3">
+  <div class="cardhead"><span class="num">#3</span> <span class="nome">Vinheta institucional de parceria com delivery</span></div>
+  <div class="badges"><span class="badge" style="color:#b8862d;background:#fdf3e0">Tipo 2 · Autoral</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/jimmyzburgerz/" target="_blank" rel="noopener">@jimmyzburgerz</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DahxEJlO_h0/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Comercial estético de balcão + entregador, fecha revelando nova plataforma</p>
+    <a class="iglink" href="https://www.instagram.com/p/DahxEJlO_h0/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Autoral" data-num="4">
+  <div class="cardhead"><span class="num">#4</span> <span class="nome">&quot;Vizinha, guarda a pizza pra mim&quot; — presente disfarçado</span></div>
+  <div class="badges"><span class="badge" style="color:#b8862d;background:#fdf3e0">Tipo 2 · Autoral</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/paulachiaradi/" target="_blank" rel="noopener">@paulachiaradi</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DZOYnQeNLC0/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Ambiguidade golpe/generosidade; presente anônimo disfarçado de favor</p>
+    <a class="iglink" href="https://www.instagram.com/p/DZOYnQeNLC0/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="5">
+  <div class="cardhead"><span class="num">#5</span> <span class="nome">Dono pergunta satisfação e desfila prato pelo salão</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/jonathannemer/" target="_blank" rel="noopener">@jonathannemer</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DYz7YprhrcY/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Prova social ao vivo: elogio espontâneo + bastidor autêntico</p>
+    <a class="iglink" href="https://www.instagram.com/p/DYz7YprhrcY/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="6">
+  <div class="cardhead"><span class="num">#6</span> <span class="nome">Fundador distribui cookie grátis e pede nota 1-10</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/goodolcookie/" target="_blank" rel="noopener">@goodolcookie</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DVd_B18j8AS/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Amostra grátis + nota gera reação genuína, twist de flerte no final</p>
+    <a class="iglink" href="https://www.instagram.com/p/DVd_B18j8AS/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Autoral" data-num="7">
+  <div class="cardhead"><span class="num">#7</span> <span class="nome">&quot;Tradução&quot; cômica da indecisão da namorada no pedido</span></div>
+  <div class="badges"><span class="badge" style="color:#b8862d;background:#fdf3e0">Tipo 2 · Autoral</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/joycelyn_e98/" target="_blank" rel="noopener">@joycelyn_e98</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DTysEuQEaJO/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Narrador exagera cada resposta vaga dela sobre o pedido</p>
+    <a class="iglink" href="https://www.instagram.com/p/DTysEuQEaJO/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="8">
+  <div class="cardhead"><span class="num">#8</span> <span class="nome">&quot;Foto comigo e meus waffles&quot; que ainda nem chegaram</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/ihoptotowanj/" target="_blank" rel="noopener">@ihoptotowanj</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DaDmjyMhTk4/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Contraste entre expectativa de photo-op e prato ainda vazio</p>
+    <a class="iglink" href="https://www.instagram.com/p/DaDmjyMhTk4/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="9">
+  <div class="cardhead"><span class="num">#9</span> <span class="nome">Gerente manda &quot;sorrir mais&quot;, funcionário deadpan</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/sofresh/" target="_blank" rel="noopener">@sofresh</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DXUUe7xjRLs/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Feedback absurdo + resposta seca e desconectada — humor deadpan</p>
+    <a class="iglink" href="https://www.instagram.com/p/DXUUe7xjRLs/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Autoral" data-num="10">
+  <div class="cardhead"><span class="num">#10</span> <span class="nome">&quot;Pepsi errada&quot; — desculpa dramática por erro banal</span></div>
+  <div class="badges"><span class="badge" style="color:#b8862d;background:#fdf3e0">Tipo 2 · Autoral</span></div>
+  <div class="meta"><span class="autor vazio">perfil não identificado</span></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DYnamCTxl-c/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Discurso emocional pesado por um &quot;erro&quot; que no fim é banal (bebida trocada)</p>
+    <a class="iglink" href="https://www.instagram.com/p/DYnamCTxl-c/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Autoral" data-num="11">
+  <div class="cardhead"><span class="num">#11</span> <span class="nome">Confeiteira se emociona com pedido do cliente</span></div>
+  <div class="badges"><span class="badge" style="color:#b8862d;background:#fdf3e0">Tipo 2 · Autoral</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/ch_honeycakes/" target="_blank" rel="noopener">@ch_honeycakes</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DamY8WNzQsr/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Expectativa de conflito (erro no pedido) resolvida com gentileza inesperada</p>
+    <a class="iglink" href="https://www.instagram.com/p/DamY8WNzQsr/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="12">
+  <div class="cardhead"><span class="num">#12</span> <span class="nome">Garçom &quot;ameaça&quot; com utensílios (trend &quot;E aí&quot;)</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/templudohamburguer/" target="_blank" rel="noopener">@templudohamburguer</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DIpI9DDyRPS/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Gestos exagerados/brincalhões com utensílios perto da mesa, áudio de trend</p>
+    <a class="iglink" href="https://www.instagram.com/p/DIpI9DDyRPS/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Autoral" data-num="13">
+  <div class="cardhead"><span class="num">#13</span> <span class="nome">&quot;Cliente cancelou&quot; achando a carne queimada</span></div>
+  <div class="badges"><span class="badge" style="color:#b8862d;background:#fdf3e0">Tipo 2 · Autoral</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/templudohamburguer/" target="_blank" rel="noopener">@templudohamburguer</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DaWjl3Uswpo/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Prova visual: parece queimado por fora, suculento por dentro — desmistifica reclamação</p>
+    <a class="iglink" href="https://www.instagram.com/p/DaWjl3Uswpo/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Autoral" data-num="14">
+  <div class="cardhead"><span class="num">#14</span> <span class="nome">Desafio &quot;coma antes do café grátis&quot;</span></div>
+  <div class="badges"><span class="badge" style="color:#b8862d;background:#fdf3e0">Tipo 2 · Autoral</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/templudohamburguer/" target="_blank" rel="noopener">@templudohamburguer</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DaO7cB_szvT/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Jogo ao vivo no salão, suspense + interação social real, sino de cobrança cômica</p>
+    <a class="iglink" href="https://www.instagram.com/p/DaO7cB_szvT/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="15">
+  <div class="cardhead"><span class="num">#15</span> <span class="nome">Pizza de presente para o porteiro do prédio</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/daniel.lucco/" target="_blank" rel="noopener">@daniel.lucco</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DX4Dw7Hxjc0/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Gesto de bondade inesperada gera reação emocionada genuína</p>
+    <a class="iglink" href="https://www.instagram.com/p/DX4Dw7Hxjc0/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="16">
+  <div class="cardhead"><span class="num">#16</span> <span class="nome">Pizza saindo do forno + piada do abacaxi</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/pizzeria_assaje/" target="_blank" rel="noopener">@pizzeria_assaje</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DWO5BVaDJde/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Clipe satisfatório (ASMR) + piada visual sobre polêmica de ingrediente</p>
+    <a class="iglink" href="https://www.instagram.com/p/DWO5BVaDJde/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="17">
+  <div class="cardhead"><span class="num">#17</span> <span class="nome">&quot;Make breakfast with me&quot; — montagem estética</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/faithsfresh/" target="_blank" rel="noopener">@faithsfresh</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DZlmfSKproQ/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> ASMR/satisfatório, câmera de cima, ritmo calmo, sem falas</p>
+    <a class="iglink" href="https://www.instagram.com/p/DZlmfSKproQ/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup">
+  <p class="amb"><b>📍 Ambiente:</b> Câmera fixa 100% zenital (nunca muda de ângulo — toda &quot;edição&quot; é por corte seco/stop-motion dentro do mesmo quadro). Tábua de madeira clara, fundo com planta grande (folhas entrando pelo topo), luz natural difusa e quente.</p>
+  <p class="elem"><b>🧩 Elementos em cena:</b> Prato preto fosco redondo · tábua de madeira · planta decorativa · 2 cookies · calda de chocolate (swirl) · calda vermelha (swirl) · creme/frosting branco · morangos fatiados (substituindo o tomate do original) · chocolate picado ou hortelã · copo de bebida gelada.</p>
+  <table class="decuptable"><tr><th>Take</th><th>O que acontece</th><th>Preparação</th></tr><tr><td>1</td><td>Prato vazio + swipe de calda de chocolate do lado direito</td><td>Molho pronto para desenhar; prato limpo</td></tr><tr><td>2</td><td>1º cookie colocado à esquerda, swipe intacto à direita</td><td>Cookie pronto, sem tocar no swipe</td></tr><tr><td>3</td><td>2º cookie à direita (cobre o swipe); creme branco espalhado nos dois</td><td>Creme em ponto de espalhar</td></tr><tr><td>4</td><td>Swirl de calda vermelha sobre o creme do cookie da direita</td><td>Bisnaga fina para o desenho</td></tr><tr><td>5</td><td>2 morangos fatiados no cookie da esquerda</td><td>Fatias secas, sem excesso de suco</td></tr><tr><td>6</td><td>+2 morangos no cookie da direita (cobre o swirl), simetria</td><td>Fatias extras já cortadas</td></tr><tr><td>7</td><td>Chocolate picado/hortelã polvilhado nos dois, respingo na tábua</td><td>Ervas/raspas já picadas em potinho</td></tr><tr><td>8</td><td>Copo de bebida gelada entra no canto superior esquerdo</td><td>Bebida bem gelada, copo seco por fora</td></tr><tr><td>9</td><td>Pausa — mesma composição do take 8, sem ação (ritmo ASMR)</td><td>Câmera parada, sem mexer em nada</td></tr><tr><td>10</td><td>Cookie da direita aparece mordido (corte &quot;fora de quadro&quot;)</td><td>Planejar a mordida sem mostrar mão/boca</td></tr><tr><td>11</td><td>Cookie da direita some do prato; overlay final &quot;yum&quot;</td><td>Retirar a peça comida do quadro</td></tr></table>
+  <p class="prodadapt"><b>🍪 Adaptação de produção:</b> Todos os 11 takes no mesmo ângulo zenital fixo — nenhuma troca de câmera, só de composição no prato.</p>
+  <p class="checklist-dia"><b>✅ Checklist do dia:</b> rig/tripé overhead fixo · 2 cookies iguais + 1 reserva · calda de chocolate e vermelha em bisnaga · creme branco em ponto · morangos pré-fatiados · chocolate picado/hortelã · bebida gelada pronta só para entrar no take 8 · planta e tábua posicionadas antes de começar, luz constante.</p>
+</div>
+</div><div class="ccard" data-tipo="Simples" data-num="18">
+  <div class="cardhead"><span class="num">#18</span> <span class="nome">&quot;POV: quando alguém sorri para você&quot;</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/kindofabigdeal/" target="_blank" rel="noopener">@kindofabigdeal</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DaLTda6K87T/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Trend de reação exagerada em corte seco</p>
+    <a class="iglink" href="https://www.instagram.com/p/DaLTda6K87T/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="19">
+  <div class="cardhead"><span class="num">#19</span> <span class="nome">Casal dividindo pizza no terraço, amiga se junta</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/hayarpi_zurnachyan/" target="_blank" rel="noopener">@hayarpi_zurnachyan</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DZkrru2MxAl/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Atmosfera aconchegante/aspiracional, sem roteiro de fala</p>
+    <a class="iglink" href="https://www.instagram.com/p/DZkrru2MxAl/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="20">
+  <div class="cardhead"><span class="num">#20</span> <span class="nome">Preparo de waffle no balcão (ASMR)</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/carnaval.rolls/" target="_blank" rel="noopener">@carnaval.rolls</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DW2ShIpjGmK/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Curiosidade de &quot;como é feito&quot; + apetite visual, sem falas</p>
+    <a class="iglink" href="https://www.instagram.com/p/DW2ShIpjGmK/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Autoral" data-num="21">
+  <div class="cardhead"><span class="num">#21</span> <span class="nome">Atendente erra pedido 3x e come o erro</span></div>
+  <div class="badges"><span class="badge" style="color:#b8862d;background:#fdf3e0">Tipo 2 · Autoral</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/pasteldoleoo/" target="_blank" rel="noopener">@pasteldoleoo</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DYuw8VbhBBe/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Comédia autodepreciativa POV, clímax: ela mesma come o produto errado</p>
+    <a class="iglink" href="https://www.instagram.com/p/DYuw8VbhBBe/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="22">
+  <div class="cardhead"><span class="num">#22</span> <span class="nome">Pedido de sobremesa pra viagem (slice of life)</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/lukumades_uae/" target="_blank" rel="noopener">@lukumades_uae</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DbK34eEIMpx/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Cena cotidiana bem iluminada, propaganda sutil de produto/ambiente</p>
+    <a class="iglink" href="https://www.instagram.com/p/DbK34eEIMpx/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Autoral" data-num="23">
+  <div class="cardhead"><span class="num">#23</span> <span class="nome">Brinde &quot;pra qualquer motivo&quot; (montagem de desculpas)</span></div>
+  <div class="badges"><span class="badge" style="color:#b8862d;background:#fdf3e0">Tipo 2 · Autoral</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/theredlionhotel/" target="_blank" rel="noopener">@theredlionhotel</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DYrJJrNS3Op/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Motivos opostos alternados até virada &quot;literalmente qualquer dia&quot;</p>
+    <a class="iglink" href="https://www.instagram.com/p/DYrJJrNS3Op/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup">
+  <p class="amb"><b>📍 Ambiente:</b> Externo, mesa de madeira clara, luz solar direta forte (sombras duras), fundo com floreira/folhagem verde. Câmera fixa/travada, vertical.</p>
+  <p class="elem"><b>🧩 Elementos em cena:</b> 2 copos tipo pint com bebida e &quot;colarinho&quot; de espuma · 2 mãos segurando os copos · condensação nos copos · legendas alternando frases opostas.</p>
+  <table class="decuptable"><tr><th>Take</th><th>O que acontece</th><th>Preparação</th></tr><tr><td>1</td><td>Os 2 copos já encostados/&quot;brindando&quot;, parados na mesa</td><td>Marcar posição dos copos com fita</td></tr><tr><td>2</td><td>1 copo sobe e sai do quadro (só a base aparece cortada)</td><td>Ensaiar timing do gesto</td></tr><tr><td>3</td><td>Copos descem e se encontram de novo</td><td>Retornar exatamente à posição marcada</td></tr><tr><td>4</td><td>Copos parados; só a legenda troca (sem ação física)</td><td>Segurar parado o tempo do corte de texto</td></tr><tr><td>5-6</td><td>Repete o gesto de levantar 1 copo, novo par de frases</td><td>Mesmo timing do take 2</td></tr><tr><td>7</td><td>Copos descem e se encontram pela última vez — fecho</td><td>Quadro de encerramento, garantir boa luz/nitidez</td></tr></table>
+  <p class="prodadapt"><b>🍪 Adaptação de produção:</b> Trocar a bebida por leite, com um cookie inteiro apoiado na borda do copo (meio para dentro, meio para fora) visível nos takes com os 2 copos completos. Nos takes de &quot;levantar o copo&quot; (2, 5, 6), mostrar o cookie sendo mordido fora de quadro e reaparecer já mordido.</p>
+  <p class="checklist-dia"><b>✅ Checklist do dia:</b> 2 copos tipo pint · leite · 2 cookies · mesa de madeira externa · fita para marcar posição dos copos.</p>
+</div>
+</div><div class="ccard" data-tipo="Simples" data-num="24">
+  <div class="cardhead"><span class="num">#24</span> <span class="nome">Desafio &quot;coma a mesa de sobremesas em 3 min&quot;</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/littledessertshop/" target="_blank" rel="noopener">@littledessertshop</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DYrgZzKIg0g/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Gatilho de desafio + fartura visual, convite a marcar amigos</p>
+    <a class="iglink" href="https://www.instagram.com/p/DYrgZzKIg0g/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup">
+  <p class="amb"><b>📍 Ambiente:</b> Mesa baixa de centro, tampo claro, fundo desfocado com sofá rosa e móvel de madeira escura (cantinho lounge). Câmera fixa, ângulo alto (~45-60°), plano único contínuo (sem cortes de câmera — só de ação).</p>
+  <p class="elem"><b>🧩 Elementos em cena:</b> Prato grande cerâmica cinza-azulada · copo tipo milkshake com calda e chantilly · copinho de leite · 4-5 fatias de sobremesas variadas · placas de chocolate com logo da marca cravadas nas peças de destaque.</p>
+  <table class="decuptable"><tr><th>Take</th><th>O que acontece</th><th>Preparação</th></tr><tr><td>1</td><td>Mão posiciona o milkshake no centro-fundo, ajusta a peça de destaque</td><td>Milkshake já montado antes de entrar em quadro</td></tr><tr><td>2</td><td>Câmera &quot;abre&quot; (reenquadra) mostrando o prato completo</td><td>Ajustar enquadramento fixo ANTES de gravar</td></tr><tr><td>3</td><td>Mão sai do quadro — 1-2s de &quot;still&quot; limpo, foco 100% na comida</td><td>Deixar esse respiro proposital (vira o still de destaque)</td></tr><tr><td>4</td><td>Mão volta e pega a primeira peça, iniciando o &quot;ataque&quot; ao prato</td><td>Combinar qual peça é a &quot;primeira mordida&quot;</td></tr></table>
+  <p class="prodadapt"><b>🍪 Adaptação de produção:</b> Milkshake/copo de cookie no lugar do milkshake original · copinho de leite (mantém — já combina) · cookie recheado cortado ao meio (mostrando recheio) como peça de destaque com plaquinha de logo · cookie bar/brookie quadrado · cookie skillet com sorvete como peça &quot;hero&quot; central (2ª plaquinha de logo) · cookie clássico · mini cookies de outro sabor preenchendo o prato.</p>
+  <p class="checklist-dia"><b>✅ Checklist do dia:</b> tripé travado (plano único) · prato cheio montado ANTES · milkshake preparado separadamente (entra e sai de cena) · 2 plaquinhas de chocolate com logo.</p>
+</div>
+</div><div class="ccard" data-tipo="Simples" data-num="25">
+  <div class="cardhead"><span class="num">#25</span> <span class="nome">Mãe entrega lanche pro próprio filho (flagra)</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/mammafoods/" target="_blank" rel="noopener">@mammafoods</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/Dav0w0dJuM0/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Calor humano/familiar dentro do ambiente de trabalho</p>
+    <a class="iglink" href="https://www.instagram.com/p/Dav0w0dJuM0/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard off" data-tipo="" data-num="26">
+  <div class="cardhead"><span class="num">#26</span> <span class="nome">(pendente — falhou no download)</span></div>
+  <div class="badges"><span class="badge" style="color:#b3402a;background:#fdeae5">⚠️ Pendente</span></div>
+  <div class="meta"><span class="autor vazio">perfil não identificado</span></div>
+  <div class="player noembed"><div class="noembedbox"><p>⚠️ Vídeo pendente — falhou no download automático.<br>Aguardando envio manual.</p></div></div>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> </p>
+    
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Complexo" data-num="27">
+  <div class="cardhead"><span class="num">#27</span> <span class="nome">Mini-filme estético de marca (carro vintage)</span></div>
+  <div class="badges"><span class="badge" style="color:#b3402a;background:#fdeae5">Tipo 3 · Complexo</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/kuji.coffee/" target="_blank" rel="noopener">@kuji.coffee</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/Dan_pNPs5_B/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Mini-filme de branding, cenas estéticas associam produto a estilo de vida</p>
+    <a class="iglink" href="https://www.instagram.com/p/Dan_pNPs5_B/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Complexo" data-num="28">
+  <div class="cardhead"><span class="num">#28</span> <span class="nome">Distribuição de lanches p/ moradores de rua + CTA app</span></div>
+  <div class="badges"><span class="badge" style="color:#b3402a;background:#fdeae5">Tipo 3 · Complexo</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/nathaliavalente/" target="_blank" rel="noopener">@nathaliavalente</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DaTh1c-M-Q1/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Ato de bondade filmado, vira publi natural com CTA no fim</p>
+    <a class="iglink" href="https://www.instagram.com/p/DaTh1c-M-Q1/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="29">
+  <div class="cardhead"><span class="num">#29</span> <span class="nome">Confeiteira só pode comer os cookies &quot;quebrados&quot;</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/karolbabadeira/" target="_blank" rel="noopener">@karolbabadeira</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DbGPSViRevP/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Regra restritiva do chefe + funcionária &quot;burlando&quot; de propósito — já é sobre cookie</p>
+    <a class="iglink" href="https://www.instagram.com/p/DbGPSViRevP/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Complexo" data-num="30">
+  <div class="cardhead"><span class="num">#30</span> <span class="nome">Curta cinematográfico &quot;elogio ao vestido&quot;</span></div>
+  <div class="badges"><span class="badge" style="color:#b3402a;background:#fdeae5">Tipo 3 · Complexo</span></div>
+  <div class="meta"><span class="autor vazio">perfil não identificado</span></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/Da-2Lm3uy0u/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Diálogo-gancho de trend solto de uma produção cinematográfica cara</p>
+    <a class="iglink" href="https://www.instagram.com/p/Da-2Lm3uy0u/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Autoral" data-num="31">
+  <div class="cardhead"><span class="num">#31</span> <span class="nome">Cliente &quot;difícil&quot; na maquininha, virada no final</span></div>
+  <div class="badges"><span class="badge" style="color:#b8862d;background:#fdf3e0">Tipo 2 · Autoral</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/fabricio_ferrari/" target="_blank" rel="noopener">@fabricio_ferrari</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DUmG-puDZ23/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Paciência exagerada do atendente + desfecho subverte final &quot;bonzinho&quot;</p>
+    <a class="iglink" href="https://www.instagram.com/p/DUmG-puDZ23/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Autoral" data-num="32">
+  <div class="cardhead"><span class="num">#32</span> <span class="nome">Compilação nostálgica de comerciais antigos</span></div>
+  <div class="badges"><span class="badge" style="color:#b8862d;background:#fdf3e0">Tipo 2 · Autoral</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/albertolimax/" target="_blank" rel="noopener">@albertolimax</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DYhom4jCGvs/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Curadoria de propaganda clássica emocional — motor é memória afetiva</p>
+    <a class="iglink" href="https://www.instagram.com/p/DYhom4jCGvs/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="33">
+  <div class="cardhead"><span class="num">#33</span> <span class="nome">Demonstração de &quot;coraçãozinho&quot; pro retrovisor</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/pr.natanaelpaixao/" target="_blank" rel="noopener">@pr.natanaelpaixao</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DbJJKRmRBuA/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> &quot;Olha essa ideia genial&quot; — montagem passo a passo + revelação do resultado</p>
+    <a class="iglink" href="https://www.instagram.com/p/DbJJKRmRBuA/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Autoral" data-num="34">
+  <div class="cardhead"><span class="num">#34</span> <span class="nome">Lanche grátis surpresa para passageiros de ônibus</span></div>
+  <div class="badges"><span class="badge" style="color:#b8862d;background:#fdf3e0">Tipo 2 · Autoral</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/_monsterbuguer/" target="_blank" rel="noopener">@_monsterbuguer</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DZs79dvJmDu/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Prank de generosidade, reações espontâneas de surpresa/gratidão</p>
+    <a class="iglink" href="https://www.instagram.com/p/DZs79dvJmDu/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="35">
+  <div class="cardhead"><span class="num">#35</span> <span class="nome">Pizza &quot;desmontada&quot; em vídeo reverso</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/pizzaslon/" target="_blank" rel="noopener">@pizzaslon</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DbRPXK7P_8i/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Efeito satisfatório de reverse + legenda irônica de &quot;pedido devolvido&quot;</p>
+    <a class="iglink" href="https://www.instagram.com/p/DbRPXK7P_8i/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="36">
+  <div class="cardhead"><span class="num">#36</span> <span class="nome">Reviewer de rua experimenta croissant viral</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/rafaelavazoficial/" target="_blank" rel="noopener">@rafaelavazoficial</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DVJyamMCTCI/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Food review ambulante: pergunta → mordida → reação → nota</p>
+    <a class="iglink" href="https://www.instagram.com/p/DVJyamMCTCI/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup">
+  <p class="amb"><b>📍 Ambiente:</b> (1) Interior/balcão — vitrine de vidro em primeiro plano baixo, funcionária uniformizada, logo iluminado ao fundo. (2) Externo — calçada em frente à loja, logo/fachada enquadrado atrás da cabeça de quem grava, luz de dia nublado.</p>
+  <p class="elem"><b>🧩 Elementos em cena:</b> Vitrine com produtos expostos · plaquinhas de preço · uniforme (touca/avental/luvas) · embrulho personalizado · produto pronto para reveal de recheio na mordida.</p>
+  <table class="decuptable"><tr><th>Take</th><th>O que acontece</th><th>Preparação</th></tr><tr><td>1-3 (balcão)</td><td>Pergunta o mais vendido → funcionária responde → insert de detalhe apontando o produto na vitrine</td><td></td></tr><tr><td>4-5 (externo)</td><td>Abertura: reviewer se apresenta com o logo ao fundo, produto embrulhado na mão — plano fixo</td><td></td></tr><tr><td>6-10 (mesmo plano)</td><td>1ª mordida → reação → fala avaliando → 2ª mordida → reação</td><td></td></tr><tr><td>11 (insert)</td><td>Detalhe fechado das mãos abrindo o produto, mostrando o recheio</td><td></td></tr><tr><td>12-13</td><td>Continua avaliação + gestos de aprovação (mesmo plano)</td><td></td></tr><tr><td>14 (b-roll)</td><td>Plano parado na vitrine mostrando variedade do cardápio, sem pessoas</td><td></td></tr><tr><td>15</td><td>Nota final + fechamento/CTA (mesmo plano)</td><td></td></tr></table>
+  <p class="prodadapt"><b>🍪 Adaptação de produção:</b> Trocar pelo cookie mais vendido da Holy Cookie · ter 2 unidades (1 vitrine, 1 mordida) · funcionário treinado com nome/preço na ponta da língua · testar e marcar (fita no chão) os 2 enquadramentos fixos (balcão + calçada) antes de gravar · reservar 10-15s de b-roll parado da vitrine cheia.</p>
+  <p class="checklist-dia"><b>✅ Checklist do dia:</b> uniforme completo · 2 unidades do produto-estrela · embrulho personalizado · ponto externo testado com logo visível.</p>
+</div>
+</div><div class="ccard" data-tipo="Simples" data-num="37">
+  <div class="cardhead"><span class="num">#37</span> <span class="nome">POV &quot;vontade de doce depois do almoço&quot;</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/kroissant.br/" target="_blank" rel="noopener">@kroissant.br</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DVJQQnJDtVR/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> POV de desejo com áudio de trend dramático/exagerado</p>
+    <a class="iglink" href="https://www.instagram.com/p/DVJQQnJDtVR/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Autoral" data-num="38">
+  <div class="cardhead"><span class="num">#38</span> <span class="nome">&quot;Você precisa de uma pausa&quot; — doces no trabalho</span></div>
+  <div class="badges"><span class="badge" style="color:#b8862d;background:#fdf3e0">Tipo 2 · Autoral</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/ayumidocesdobem/" target="_blank" rel="noopener">@ayumidocesdobem</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/Da1Er5dxhtO/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Interrupção de rotina com mensagem de autocuidado, alívio ao saborear</p>
+    <a class="iglink" href="https://www.instagram.com/p/Da1Er5dxhtO/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="39">
+  <div class="cardhead"><span class="num">#39</span> <span class="nome">&quot;POV: você trabalha em espaço apertado&quot;</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/conazucarcafelosangeles/" target="_blank" rel="noopener">@conazucarcafelosangeles</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DY0cNShvBfD/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Comédia física da rotina real da cozinha, final de &quot;vitória&quot; coreografado</p>
+    <a class="iglink" href="https://www.instagram.com/p/DY0cNShvBfD/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="40">
+  <div class="cardhead"><span class="num">#40</span> <span class="nome">&quot;Manda pro garoto mais bonito&quot; — cookie recheado</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/conazucarcafelosangeles/" target="_blank" rel="noopener">@conazucarcafelosangeles</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DBBN0UdIio2/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> ASMR de cookie recheado + gancho de marcação (tag)</p>
+    <a class="iglink" href="https://www.instagram.com/p/DBBN0UdIio2/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Autoral" data-num="41">
+  <div class="cardhead"><span class="num">#41</span> <span class="nome">&quot;Flip the bottle and grab a cookie&quot; — desafio de rua</span></div>
+  <div class="badges"><span class="badge" style="color:#b8862d;background:#fdf3e0">Tipo 2 · Autoral</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/cookiebeacon/" target="_blank" rel="noopener">@cookiebeacon</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/Da3Ti_5xc4z/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Ativação de rua: tentativas + torcida + recompensa</p>
+    <a class="iglink" href="https://www.instagram.com/p/Da3Ti_5xc4z/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard off" data-tipo="" data-num="42">
+  <div class="cardhead"><span class="num">#42</span> <span class="nome">(pendente — falhou no download)</span></div>
+  <div class="badges"><span class="badge" style="color:#b3402a;background:#fdeae5">⚠️ Pendente</span></div>
+  <div class="meta"><span class="autor vazio">perfil não identificado</span></div>
+  <div class="player noembed"><div class="noembedbox"><p>⚠️ Vídeo pendente — falhou no download automático.<br>Aguardando envio manual.</p></div></div>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> </p>
+    
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="43">
+  <div class="cardhead"><span class="num">#43</span> <span class="nome">&quot;Você poderia ser alérgico a chocolate&quot; — gratidão</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/cookiebeacon/" target="_blank" rel="noopener">@cookiebeacon</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DZxF9vEApwj/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Mesmo ASMR de cookie recheado + gancho de humor/gratidão</p>
+    <a class="iglink" href="https://www.instagram.com/p/DZxF9vEApwj/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Autoral" data-num="44">
+  <div class="cardhead"><span class="num">#44</span> <span class="nome">&quot;Qual cookie ela vai escolher?&quot; — jogo de previsão</span></div>
+  <div class="badges"><span class="badge" style="color:#b8862d;background:#fdf3e0">Tipo 2 · Autoral</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/cookiebeacon/" target="_blank" rel="noopener">@cookiebeacon</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DZrq6PSglgn/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Desafio + sequência numerada de sabores + revelação</p>
+    <a class="iglink" href="https://www.instagram.com/p/DZrq6PSglgn/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="45">
+  <div class="cardhead"><span class="num">#45</span> <span class="nome">&quot;Adivinha qual eu vou escolher&quot; — 3 bebidas numeradas</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/cookiebeacon/" target="_blank" rel="noopener">@cookiebeacon</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DZmoJBcA0S8/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Quase foto estática + pergunta de engajamento, gera comentários</p>
+    <a class="iglink" href="https://www.instagram.com/p/DZmoJBcA0S8/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup">
+  <p class="amb"><b>📍 Ambiente:</b> Mesma pegada do #23 — mesa de madeira externa, piso de pedra, luz difusa. Fundo com fluxo real de pedestres passando.</p>
+  <p class="elem"><b>🧩 Elementos em cena:</b> 3 bebidas/produtos bem diferentes entre si (contraste de cor/formato) · elemento extra de profundidade no canto (prato/doce parcialmente cortado no quadro) · numeração 1/2/3 aplicada na edição.</p>
+  <table class="decuptable"><tr><th>Take</th><th>O que acontece</th><th>Preparação</th></tr><tr><td>único</td><td>Plano único contínuo, câmera em ângulo alto fazendo um zoom-in lento e progressivo (~5-6s) do quadro mais aberto até o mais fechado, enquanto pessoas passam desfocadas ao fundo</td><td>Apoio firme para o zoom manual suave; ensaiar velocidade antes</td></tr></table>
+  <p class="prodadapt"><b>🍪 Adaptação de produção:</b> 3 cookies numerados com contraste visual forte entre si (cor/cobertura/formato) na mesma mesa · manter um elemento de profundidade no canto (outro doce/caneca) · texto de pergunta fixo no topo do quadro do início ao fim.</p>
+  <p class="checklist-dia"><b>✅ Checklist do dia:</b> mesma mesa/local do #23 (gravar no mesmo bloco) · 3 cookies bem diferentes entre si · apoio firme para o zoom manual suave · gravar em horário com movimento natural de pessoas.</p>
+</div>
+</div><div class="ccard" data-tipo="Simples" data-num="46">
+  <div class="cardhead"><span class="num">#46</span> <span class="nome">&quot;Manda pra sua pessoa de comer junto&quot;</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/cookiebeacon/" target="_blank" rel="noopener">@cookiebeacon</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DZe13OvAr4F/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Montagem de mesa farta + mecânica de marcação (tag)</p>
+    <a class="iglink" href="https://www.instagram.com/p/DZe13OvAr4F/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="47">
+  <div class="cardhead"><span class="num">#47</span> <span class="nome">&quot;Espera até ver o recheio&quot; — corte revela camadas</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/foodisiak/" target="_blank" rel="noopener">@foodisiak</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DYPV8WaoXZt/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Corte + revelação de camadas internas, texto de curiosidade</p>
+    <a class="iglink" href="https://www.instagram.com/p/DYPV8WaoXZt/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup">
+  <p class="amb"><b>📍 Ambiente:</b> Mesa redonda de madeira clara &quot;whitewash&quot;, luz natural de janela, fundo desfocado (muda de janela para móvel bege entre os blocos — indica reposicionamento de câmera).</p>
+  <p class="elem"><b>🧩 Elementos em cena:</b> Bolo/produto redondo com laterais escurecidas · cobertura em swirl (creme caramelo) · farofa de cookie triturado · 1 biscoito/cookie inteiro cravado no centro como assinatura · base de papelão dourado · faca fina + espátula larga · luva preta.</p>
+  <table class="decuptable"><tr><th>Take</th><th>O que acontece</th><th>Preparação</th></tr><tr><td>Corte (1-4)</td><td>Faca fina marca cortes em cruz/gomos no topo, câmera alta depois oblíqua</td><td>Produto firme o suficiente para não esfarelar antes da hora</td></tr><tr><td>Reveal (5-7)</td><td>Troca para espátula larga, solta e ergue 1 fatia mostrando as camadas internas em close — &quot;money shot&quot; no take final</td><td>Trocar utensílio e reposicionar câmera mais baixo/próximo; boa luz frontal no momento do reveal</td></tr></table>
+  <p class="prodadapt"><b>🍪 Adaptação de produção:</b> Produto Holy Cookie com camadas internas visíveis e cremosas ao cortar — cookie gigante recheado (brigadeiro/doce de leite) ou &quot;bolo de cookie&quot; em camadas · decorar o topo com creme da casa em swirl + farofa de cookie + 1 cookie inteiro cravado no centro · recheio precisa ter contraste de cor com a massa para o efeito &quot;surpresa&quot; funcionar.</p>
+  <p class="checklist-dia"><b>✅ Checklist do dia:</b> produto com recheio contrastante generoso · faca fina + espátula larga · luva preta · base dourada · mesa de madeira clara · reposicionar câmera entre os 2 blocos.</p>
+</div>
+</div><div class="ccard" data-tipo="Simples" data-num="48">
+  <div class="cardhead"><span class="num">#48</span> <span class="nome">Cookie recheado de Nutella sendo partido (reveal)</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/cookiebeacon/" target="_blank" rel="noopener">@cookiebeacon</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DYMYPUxgmT1/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Hook de curiosidade + reveal visual do recheio derretido</p>
+    <a class="iglink" href="https://www.instagram.com/p/DYMYPUxgmT1/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup">
+  <p class="amb"><b>📍 Ambiente:</b> Externo, em frente à loja (toldo, luzes penduradas, vitrine desfocada ao fundo), luz difusa uniforme. Câmera vertical, macro/close, POV (mãos em primeira pessoa).</p>
+  <p class="elem"><b>🧩 Elementos em cena:</b> 1 cookie recheado inteiro · 2 mãos (as mesmas do início ao fim) · sem prato/mesa — sustentado só pelas mãos.</p>
+  <table class="decuptable"><tr><th>Take</th><th>O que acontece</th><th>Preparação</th></tr><tr><td>1</td><td>Cookie inteiro erguido e apresentado</td><td></td></tr><tr><td>2</td><td>Polegares pressionam o centro por cima</td><td></td></tr><tr><td>3-4</td><td>Primeira rachadura se forma e se abre em linha</td><td></td></tr><tr><td>5-7</td><td>Mãos puxam as metades em direções opostas, recheio esticando em fios</td><td></td></tr><tr><td>8</td><td>Reveal final — metades bem abertas, recheio máximo exposto (&quot;money shot&quot; para thumbnail)</td><td></td></tr></table>
+  <p class="prodadapt"><b>🍪 Adaptação de produção:</b> Já é o mesmo produto — reproduzir quadro a quadro. Cookie levemente aquecido (10-15s) até o recheio ficar cremoso mas sem vazar sozinho. Gravar na calçada em frente à loja, aproveitando fachada como fundo desfocado. Se possível, gravar em câmera lenta (0.5x) para captar cada estágio da quebra com nitidez.</p>
+  <p class="checklist-dia"><b>✅ Checklist do dia:</b> cookie recheado bem generoso, levemente aquecido · ponto externo em frente à loja (pode reaproveitar do #36) · mãos limpas, unhas neutras (extremo close-up) · espaço reservado no quadro para texto/selo de ingrediente real.</p>
+</div>
+</div><div class="ccard" data-tipo="Autoral" data-num="49">
+  <div class="cardhead"><span class="num">#49</span> <span class="nome">Desafio &quot;termine o cookie em 4 mordidas, ganhe a caixa&quot;</span></div>
+  <div class="badges"><span class="badge" style="color:#b8862d;background:#fdf3e0">Tipo 2 · Autoral</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/cookiebeacon/" target="_blank" rel="noopener">@cookiebeacon</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DXTtTv5g6et/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Challenge de rua: proposta + tensão + recompensa + reação genuína</p>
+    <a class="iglink" href="https://www.instagram.com/p/DXTtTv5g6et/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard off" data-tipo="" data-num="50">
+  <div class="cardhead"><span class="num">#50</span> <span class="nome">(pendente — falhou no download)</span></div>
+  <div class="badges"><span class="badge" style="color:#b3402a;background:#fdeae5">⚠️ Pendente</span></div>
+  <div class="meta"><span class="autor vazio">perfil não identificado</span></div>
+  <div class="player noembed"><div class="noembedbox"><p>⚠️ Vídeo pendente — falhou no download automático.<br>Aguardando envio manual.</p></div></div>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> </p>
+    
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Autoral" data-num="51">
+  <div class="cardhead"><span class="num">#51</span> <span class="nome">Mesmo desafio &quot;4 mordidas&quot; (sabor Oreo)</span></div>
+  <div class="badges"><span class="badge" style="color:#b8862d;background:#fdf3e0">Tipo 2 · Autoral</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/cookiebeacon/" target="_blank" rel="noopener">@cookiebeacon</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DVs4gK8IuBl/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Mesma estrutura do #49, repetida — confirma formato replicável em série</p>
+    <a class="iglink" href="https://www.instagram.com/p/DVs4gK8IuBl/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Autoral" data-num="52">
+  <div class="cardhead"><span class="num">#52</span> <span class="nome">Jogo de rua &quot;adivinhe o sabor pelo cookie&quot;</span></div>
+  <div class="badges"><span class="badge" style="color:#b8862d;background:#fdf3e0">Tipo 2 · Autoral</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/cookiebeacon/" target="_blank" rel="noopener">@cookiebeacon</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DT7iHqEADeM/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Totem de sabores + interação espontânea de passantes</p>
+    <a class="iglink" href="https://www.instagram.com/p/DT7iHqEADeM/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="53">
+  <div class="cardhead"><span class="num">#53</span> <span class="nome">Bastidor moldando cookies recém-assados</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/vanillasugarbakeshoppe/" target="_blank" rel="noopener">@vanillasugarbakeshoppe</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DZnRFMuO96J/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Puro processo/bastidor, reações de satisfação sobrepostas</p>
+    <a class="iglink" href="https://www.instagram.com/p/DZnRFMuO96J/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup">
+  <p class="amb"><b>📍 Ambiente:</b> Cozinha de produção (bastidor real, não área de atendimento), bancada de inox, luz de teto neutra (sem setup artístico). Câmera fixa, ângulo 3/4 de cima, plano único contínuo.</p>
+  <p class="elem"><b>🧩 Elementos em cena:</b> Assadeira com tapete de silicone · cookies variados já assados · aro/cortador metálico com massa quente dentro · luva preta.</p>
+  <table class="decuptable"><tr><th>Take</th><th>O que acontece</th><th>Preparação</th></tr><tr><td>A</td><td>Assadeira completa em quadro, mão entra segurando o aro</td><td>Assadeira montada ANTES de ligar a câmera; deixar 1 cookie deliberadamente torto no ponto de ação</td></tr><tr><td>B</td><td>Mão ajeita um cookie vizinho (dá naturalidade)</td><td>—</td></tr><tr><td>C</td><td>Mão sai — pausa/respiro visual</td><td>Timing rápido (~1s)</td></tr><tr><td>D</td><td>Mão volta e pressiona o aro sobre o cookie-alvo</td><td>Cookie precisa estar realmente quente/maleável</td></tr><tr><td>E</td><td>Aro começa a subir, revelando o cookie remoldado</td><td>Levantar devagar e reto</td></tr><tr><td>F</td><td>Aro quase fora, formato circular já visível</td><td>—</td></tr><tr><td>G</td><td>Mão sai — bandeja completa, cookie já corrigido</td><td>Ter próximo cookie pronto caso repitam a ação</td></tr></table>
+  <p class="prodadapt"><b>🍪 Adaptação de produção:</b> Mesma estrutura, direto na cozinha real da Holy Cookie — assar um lote com pelo menos 3-4 sabores, deixar 1 cookie naturalmente torto (não forçar), luva preta, aro/cortador do tamanho do cookie.</p>
+  <p class="checklist-dia"><b>✅ Checklist do dia:</b> lote de cookies recém-assados e variados · tapete de silicone · aro/cortador metálico · luva preta · tripé/apoio para câmera fixa · sem necessidade de iluminação extra (luz de cozinha normal já funciona).</p>
+</div>
+</div><div class="ccard" data-tipo="Complexo" data-num="54">
+  <div class="cardhead"><span class="num">#54</span> <span class="nome">Cookie cortado revela &quot;personagem&quot; (VFX + meme)</span></div>
+  <div class="badges"><span class="badge" style="color:#b3402a;background:#fdeae5">Tipo 3 · Complexo</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/realpapaswolio/" target="_blank" rel="noopener">@realpapaswolio</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DY-f4tSCWOL/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Edição composta cria reveal surreal, quebra expectativa de recheio</p>
+    <a class="iglink" href="https://www.instagram.com/p/DY-f4tSCWOL/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="55">
+  <div class="cardhead"><span class="num">#55</span> <span class="nome">Compilado de mordidas em cookies recheados (ASMR)</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/heitzeats/" target="_blank" rel="noopener">@heitzeats</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DZfjo0RvPPx/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Sequência de mordidas puxando recheio, apelo sensorial + variedade</p>
+    <a class="iglink" href="https://www.instagram.com/p/DZfjo0RvPPx/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="56">
+  <div class="cardhead"><span class="num">#56</span> <span class="nome">Moldando cookie torto em formato perfeito</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/vanillasugarbakeshoppe/" target="_blank" rel="noopener">@vanillasugarbakeshoppe</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DaD9S-UNJly/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Vídeo satisfying: do disforme ao redondo perfeito com cortador</p>
+    <a class="iglink" href="https://www.instagram.com/p/DaD9S-UNJly/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Autoral" data-num="57">
+  <div class="cardhead"><span class="num">#57</span> <span class="nome">&quot;Menu secreto&quot; — como pedir item fora do cardápio</span></div>
+  <div class="badges"><span class="badge" style="color:#b8862d;background:#fdf3e0">Tipo 2 · Autoral</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/itsjoboi/" target="_blank" rel="noopener">@itsjoboi</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DX2_-mBMGBH/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Tutorial de &quot;pedido secreto&quot; + nota final, gera desejo de replicar</p>
+    <a class="iglink" href="https://www.instagram.com/p/DX2_-mBMGBH/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Autoral" data-num="58">
+  <div class="cardhead"><span class="num">#58</span> <span class="nome">Rito de passagem do funcionário novo (14 mil curtidas)</span></div>
+  <div class="badges"><span class="badge" style="color:#b8862d;background:#fdf3e0">Tipo 2 · Autoral</span></div>
+  <div class="meta"><a class="autor" href="https://www.instagram.com/baudelairecookies/" target="_blank" rel="noopener">@baudelairecookies</a></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DZ7hImEOcXt/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Benchmark do nicho: novato prova o cardápio inteiro e registra impressões — prova social de quem vai vender</p>
+    <a class="iglink" href="https://www.instagram.com/p/DZ7hImEOcXt/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="59">
+  <div class="cardhead"><span class="num">#59</span> <span class="nome">Degustação na rua com feedback real</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><span class="autor vazio">perfil não identificado</span></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DYTBo59pSrc/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> &quot;Qual é a pegadinha?&quot; — só mordida generosa e feedback REAL; reação autêntica é prova social que anúncio não compra</p>
+    <a class="iglink" href="https://www.instagram.com/p/DYTBo59pSrc/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="60">
+  <div class="cardhead"><span class="num">#60</span> <span class="nome">&quot;Amigos?&quot; — 3 milkshakes para 1 pessoa</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><span class="autor vazio">perfil não identificado</span></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DZpxfc4Bgts/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Gula sem culpa normaliza consumo maior — 2 falas, 1 take, o melhor custo-benefício de produção</p>
+    <a class="iglink" href="https://www.instagram.com/p/DZpxfc4Bgts/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div><div class="ccard" data-tipo="Simples" data-num="61">
+  <div class="cardhead"><span class="num">#61</span> <span class="nome">Bolinha nos copos — desafio de pontaria</span></div>
+  <div class="badges"><span class="badge" style="color:#2e7d32;background:#e8f5e9">Tipo 1 · Simples</span></div>
+  <div class="meta"><span class="autor vazio">perfil não identificado</span></div>
+  <div class="player"><iframe src="https://www.instagram.com/p/DYRVusymuZ4/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe></div><button class="restart" onclick="restartVideo(this)" title="Recarrega o player e volta ao início">↺&nbsp; Recomeçar vídeo</button>
+  <div class="cardbody">
+    <p><b>Mecanismo:</b> Desafio de pontaria: acertou o copo, leva o lanche; produtos + loja em cena o vídeo todo</p>
+    <a class="iglink" href="https://www.instagram.com/p/DYRVusymuZ4/" target="_blank" rel="noopener">abrir no Instagram ↗</a>
+  </div>
+  <div class="decup pendente"><p>⏳ Decupagem técnica (takes, enquadramento, elementos) ainda não foi feita para este vídeo.</p></div>
+</div></div>
+
 <footer>Banco de Vídeos Virais Holy Cookie (Lojas do Fred) · 58 vídeos processados, 3 pendentes (#26, #42, #50)</footer>
 </div>
 
@@ -1956,6 +2640,7 @@ document.querySelectorAll(".filters").forEach(function(f) {
   });
 });
 var VIDEO_META = {"1": {"nome": "Assalto encenado que poupa só os cookies", "url": "https://www.instagram.com/p/DYAF7YKu_Sf/", "formato": "C1", "objetivo": "Crescimento", "emoji": "🚀"}, "2": {"nome": "Cliente \"sem dinheiro\" quando o prato farto chega", "url": "https://www.instagram.com/p/DWoWhTcDQ1Q/", "formato": "V5", "objetivo": "Venda", "emoji": "💰"}, "3": {"nome": "Vinheta institucional de parceria com delivery", "url": "https://www.instagram.com/p/DahxEJlO_h0/", "formato": "F5", "objetivo": "Confiança", "emoji": "🤝"}, "4": {"nome": "\"Vizinha, guarda a pizza pra mim\" — presente disfarçado", "url": "https://www.instagram.com/p/DZOYnQeNLC0/", "formato": "F3", "objetivo": "Confiança", "emoji": "🤝"}, "5": {"nome": "Dono pergunta satisfação e desfila prato pelo salão", "url": "https://www.instagram.com/p/DYz7YprhrcY/", "formato": "F2", "objetivo": "Confiança", "emoji": "🤝"}, "6": {"nome": "Fundador distribui cookie grátis e pede nota 1-10", "url": "https://www.instagram.com/p/DVd_B18j8AS/", "formato": "F2", "objetivo": "Confiança", "emoji": "🤝"}, "7": {"nome": "\"Tradução\" cômica da indecisão da namorada no pedido", "url": "https://www.instagram.com/p/DTysEuQEaJO/", "formato": "C5", "objetivo": "Crescimento", "emoji": "🚀"}, "8": {"nome": "\"Foto comigo e meus waffles\" que ainda nem chegaram", "url": "https://www.instagram.com/p/DaDmjyMhTk4/", "formato": "C2", "objetivo": "Crescimento", "emoji": "🚀"}, "9": {"nome": "Gerente manda \"sorrir mais\", funcionário deadpan", "url": "https://www.instagram.com/p/DXUUe7xjRLs/", "formato": "C2", "objetivo": "Crescimento", "emoji": "🚀"}, "10": {"nome": "\"Pepsi errada\" — desculpa dramática por erro banal", "url": "https://www.instagram.com/p/DYnamCTxl-c/", "formato": "C1", "objetivo": "Crescimento", "emoji": "🚀"}, "11": {"nome": "Confeiteira se emociona com pedido do cliente", "url": "https://www.instagram.com/p/DamY8WNzQsr/", "formato": "F7", "objetivo": "Confiança", "emoji": "🤝"}, "12": {"nome": "Garçom \"ameaça\" com utensílios (trend \"E aí\")", "url": "https://www.instagram.com/p/DIpI9DDyRPS/", "formato": "C2", "objetivo": "Crescimento", "emoji": "🚀"}, "13": {"nome": "\"Cliente cancelou\" achando a carne queimada", "url": "https://www.instagram.com/p/DaWjl3Uswpo/", "formato": "F6", "objetivo": "Confiança", "emoji": "🤝"}, "14": {"nome": "Desafio \"coma antes do café grátis\"", "url": "https://www.instagram.com/p/DaO7cB_szvT/", "formato": "V3", "objetivo": "Venda", "emoji": "💰"}, "15": {"nome": "Pizza de presente para o porteiro do prédio", "url": "https://www.instagram.com/p/DX4Dw7Hxjc0/", "formato": "F3", "objetivo": "Confiança", "emoji": "🤝"}, "16": {"nome": "Pizza saindo do forno + piada do abacaxi", "url": "https://www.instagram.com/p/DWO5BVaDJde/", "formato": "V4", "objetivo": "Venda", "emoji": "💰"}, "17": {"nome": "\"Make breakfast with me\" — montagem estética", "url": "https://www.instagram.com/p/DZlmfSKproQ/", "formato": "V4", "objetivo": "Venda", "emoji": "💰"}, "18": {"nome": "\"POV: quando alguém sorri para você\"", "url": "https://www.instagram.com/p/DaLTda6K87T/", "formato": "C2", "objetivo": "Crescimento", "emoji": "🚀"}, "19": {"nome": "Casal dividindo pizza no terraço, amiga se junta", "url": "https://www.instagram.com/p/DZkrru2MxAl/", "formato": "F4", "objetivo": "Confiança", "emoji": "🤝"}, "20": {"nome": "Preparo de waffle no balcão (ASMR)", "url": "https://www.instagram.com/p/DW2ShIpjGmK/", "formato": "F1", "objetivo": "Confiança", "emoji": "🤝"}, "21": {"nome": "Atendente erra pedido 3x e come o erro", "url": "https://www.instagram.com/p/DYuw8VbhBBe/", "formato": "C1", "objetivo": "Crescimento", "emoji": "🚀"}, "22": {"nome": "Pedido de sobremesa pra viagem (slice of life)", "url": "https://www.instagram.com/p/DbK34eEIMpx/", "formato": "F4", "objetivo": "Confiança", "emoji": "🤝"}, "23": {"nome": "Brinde \"pra qualquer motivo\" (montagem de desculpas)", "url": "https://www.instagram.com/p/DYrJJrNS3Op/", "formato": "V7", "objetivo": "Venda", "emoji": "💰"}, "24": {"nome": "Desafio \"coma a mesa de sobremesas em 3 min\"", "url": "https://www.instagram.com/p/DYrgZzKIg0g/", "formato": "C3", "objetivo": "Crescimento", "emoji": "🚀"}, "25": {"nome": "Mãe entrega lanche pro próprio filho (flagra)", "url": "https://www.instagram.com/p/Dav0w0dJuM0/", "formato": "F3", "objetivo": "Confiança", "emoji": "🤝"}, "26": {"nome": "(pendente — falhou no download)", "url": "LINK A CORRIGIR", "formato": "", "objetivo": "Venda", "emoji": "💰"}, "27": {"nome": "Mini-filme estético de marca (carro vintage)", "url": "https://www.instagram.com/p/Dan_pNPs5_B/", "formato": "F5", "objetivo": "Confiança", "emoji": "🤝"}, "28": {"nome": "Distribuição de lanches p/ moradores de rua + CTA app", "url": "https://www.instagram.com/p/DaTh1c-M-Q1/", "formato": "F3", "objetivo": "Confiança", "emoji": "🤝"}, "29": {"nome": "Confeiteira só pode comer os cookies \"quebrados\"", "url": "https://www.instagram.com/p/DbGPSViRevP/", "formato": "C5", "objetivo": "Crescimento", "emoji": "🚀"}, "30": {"nome": "Curta cinematográfico \"elogio ao vestido\"", "url": "https://www.instagram.com/p/Da-2Lm3uy0u/", "formato": "C5", "objetivo": "Crescimento", "emoji": "🚀"}, "31": {"nome": "Cliente \"difícil\" na maquininha, virada no final", "url": "https://www.instagram.com/p/DUmG-puDZ23/", "formato": "C1", "objetivo": "Crescimento", "emoji": "🚀"}, "32": {"nome": "Compilação nostálgica de comerciais antigos", "url": "https://www.instagram.com/p/DYhom4jCGvs/", "formato": "F5", "objetivo": "Confiança", "emoji": "🤝"}, "33": {"nome": "Demonstração de \"coraçãozinho\" pro retrovisor", "url": "https://www.instagram.com/p/DbJJKRmRBuA/", "formato": "V6", "objetivo": "Venda", "emoji": "💰"}, "34": {"nome": "Lanche grátis surpresa para passageiros de ônibus", "url": "https://www.instagram.com/p/DZs79dvJmDu/", "formato": "C6", "objetivo": "Crescimento", "emoji": "🚀"}, "35": {"nome": "Pizza \"desmontada\" em vídeo reverso", "url": "https://www.instagram.com/p/DbRPXK7P_8i/", "formato": "C7", "objetivo": "Crescimento", "emoji": "🚀"}, "36": {"nome": "Reviewer de rua experimenta croissant viral", "url": "https://www.instagram.com/p/DVJyamMCTCI/", "formato": "F2", "objetivo": "Confiança", "emoji": "🤝"}, "37": {"nome": "POV \"vontade de doce depois do almoço\"", "url": "https://www.instagram.com/p/DVJQQnJDtVR/", "formato": "V2", "objetivo": "Venda", "emoji": "💰"}, "38": {"nome": "\"Você precisa de uma pausa\" — doces no trabalho", "url": "https://www.instagram.com/p/Da1Er5dxhtO/", "formato": "V2", "objetivo": "Venda", "emoji": "💰"}, "39": {"nome": "\"POV: você trabalha em espaço apertado\"", "url": "https://www.instagram.com/p/DY0cNShvBfD/", "formato": "F1", "objetivo": "Confiança", "emoji": "🤝"}, "40": {"nome": "\"Manda pro garoto mais bonito\" — cookie recheado", "url": "https://www.instagram.com/p/DBBN0UdIio2/", "formato": "V1", "objetivo": "Venda", "emoji": "💰"}, "41": {"nome": "\"Flip the bottle and grab a cookie\" — desafio de rua", "url": "https://www.instagram.com/p/Da3Ti_5xc4z/", "formato": "C3", "objetivo": "Crescimento", "emoji": "🚀"}, "42": {"nome": "(pendente — falhou no download)", "url": "LINK A CORRIGIR", "formato": "", "objetivo": "Crescimento", "emoji": "🚀"}, "43": {"nome": "\"Você poderia ser alérgico a chocolate\" — gratidão", "url": "https://www.instagram.com/p/DZxF9vEApwj/", "formato": "V1", "objetivo": "Venda", "emoji": "💰"}, "44": {"nome": "\"Qual cookie ela vai escolher?\" — jogo de previsão", "url": "https://www.instagram.com/p/DZrq6PSglgn/", "formato": "C4", "objetivo": "Crescimento", "emoji": "🚀"}, "45": {"nome": "\"Adivinha qual eu vou escolher\" — 3 bebidas numeradas", "url": "https://www.instagram.com/p/DZmoJBcA0S8/", "formato": "C4", "objetivo": "Crescimento", "emoji": "🚀"}, "46": {"nome": "\"Manda pra sua pessoa de comer junto\"", "url": "https://www.instagram.com/p/DZe13OvAr4F/", "formato": "V1", "objetivo": "Venda", "emoji": "💰"}, "47": {"nome": "\"Espera até ver o recheio\" — corte revela camadas", "url": "https://www.instagram.com/p/DYPV8WaoXZt/", "formato": "V1", "objetivo": "Venda", "emoji": "💰"}, "48": {"nome": "Cookie recheado de Nutella sendo partido (reveal)", "url": "https://www.instagram.com/p/DYMYPUxgmT1/", "formato": "V1", "objetivo": "Venda", "emoji": "💰"}, "49": {"nome": "Desafio \"termine o cookie em 4 mordidas, ganhe a caixa\"", "url": "https://www.instagram.com/p/DXTtTv5g6et/", "formato": "C3", "objetivo": "Crescimento", "emoji": "🚀"}, "50": {"nome": "(pendente — falhou no download)", "url": "LINK A CORRIGIR", "formato": "", "objetivo": "Crescimento", "emoji": "🚀"}, "51": {"nome": "Mesmo desafio \"4 mordidas\" (sabor Oreo)", "url": "https://www.instagram.com/p/DVs4gK8IuBl/", "formato": "C3", "objetivo": "Crescimento", "emoji": "🚀"}, "52": {"nome": "Jogo de rua \"adivinhe o sabor pelo cookie\"", "url": "https://www.instagram.com/p/DT7iHqEADeM/", "formato": "C3", "objetivo": "Crescimento", "emoji": "🚀"}, "53": {"nome": "Bastidor moldando cookies recém-assados", "url": "https://www.instagram.com/p/DZnRFMuO96J/", "formato": "F1", "objetivo": "Confiança", "emoji": "🤝"}, "54": {"nome": "Cookie cortado revela \"personagem\" (VFX + meme)", "url": "https://www.instagram.com/p/DY-f4tSCWOL/", "formato": "C7", "objetivo": "Crescimento", "emoji": "🚀"}, "55": {"nome": "Compilado de mordidas em cookies recheados (ASMR)", "url": "https://www.instagram.com/p/DZfjo0RvPPx/", "formato": "V1", "objetivo": "Venda", "emoji": "💰"}, "56": {"nome": "Moldando cookie torto em formato perfeito", "url": "https://www.instagram.com/p/DaD9S-UNJly/", "formato": "F1", "objetivo": "Confiança", "emoji": "🤝"}, "57": {"nome": "\"Menu secreto\" — como pedir item fora do cardápio", "url": "https://www.instagram.com/p/DX2_-mBMGBH/", "formato": "V6", "objetivo": "Venda", "emoji": "💰"}, "58": {"nome": "Rito de passagem do funcionário novo (14 mil curtidas)", "url": "https://www.instagram.com/p/DZ7hImEOcXt/", "formato": "F2", "objetivo": "Confiança", "emoji": "🤝"}, "59": {"nome": "Degustação na rua com feedback real", "url": "https://www.instagram.com/p/DYTBo59pSrc/", "formato": "F2", "objetivo": "Confiança", "emoji": "🤝"}, "60": {"nome": "\"Amigos?\" — 3 milkshakes para 1 pessoa", "url": "https://www.instagram.com/p/DZpxfc4Bgts/", "formato": "V8", "objetivo": "Venda", "emoji": "💰"}, "61": {"nome": "Bolinha nos copos — desafio de pontaria", "url": "https://www.instagram.com/p/DYRVusymuZ4/", "formato": "V3", "objetivo": "Venda", "emoji": "💰"}};
+var LEVA_CHECKLISTS = {"1": "<div class=\"estacoes-box\">\n  <h4>🧰 Preparo consolidado desta leva (organizado por estação de gravação)</h4>\n  <div class=\"estacao\"><b>🪵 Estação &quot;mesa de madeira externa&quot;</b> <span class=\"estsub\">usada em #17, #23, #45 (e variação redonda no #47)</span><ul><li>Mesa/tábua de madeira clara (ripada ou redonda), luz natural difusa (dia nublado ou sombra)</li><li>Fundo com planta/folhagem verde desfocada (vaso, floreira ou jardineira)</li><li>Se possível, ponto com fluxo real de pedestres passando ao fundo (#45 usa isso)</li><li>Gravar #17, #23, #45 no mesmo dia/local — economiza setup de cenário</li></ul></div><div class=\"estacao\"><b>🧤 Estação &quot;produto em detalhe&quot;</b> <span class=\"estsub\">usada em #47, #48, #53</span><ul><li>Luvas pretas de nitrilo/vinil (comprar um pacote — aparecem em 3 dos 8 vídeos)</li><li>Base de papelão dourado ou tábua de madeira para apoiar o produto</li><li>Faca fina de ponta + espátula/lâmina larga (para cortes e &quot;reveal&quot;)</li><li>Aro/cortador metálico circular (para o #53 remoldar cookies)</li></ul></div><div class=\"estacao\"><b>🍪 O produto-chave</b> <span class=\"estsub\">cookie recheado com recheio cremoso contrastante — #17, #47 e #48 dependem dele</span><ul><li>Recheio generoso, cremoso, com contraste de cor em relação à massa (ex: recheio claro tipo doce de leite/cream cheese contra massa mais escura, ou brigadeiro/Nutella contra massa clara)</li><li>Vale produzir um lote específico &quot;para vídeo&quot; com recheio extra generoso</li><li>Ter pelo menos 2 unidades de cada &quot;ator principal&quot; (1 para still/vitrine, 1 para a ação) — evita ter que regravar do zero se a mordida/corte errar o ângulo</li></ul></div><div class=\"estacao\"><b>🏪 Estação &quot;fachada/vitrine da loja&quot;</b> <span class=\"estsub\">usada em #36, #48</span><ul><li>Escolher um ponto fixo em frente à loja (toldo, luzes, fachada) — usar o MESMO ponto para os dois vídeos</li><li>Uniforme completo (touca/avental/luvas) para quem aparece atendendo</li><li>Embrulho personalizado da marca, se houver</li></ul></div><div class=\"estacao\"><b>🎨 Caldas e coberturas</b> <span class=\"estsub\">bisnagas prontas</span><ul><li>Calda de chocolate (marrom) — #17, #24</li><li>Calda de morango/framboesa (vermelha) — #17, #47</li><li>Creme/frosting branco (cream cheese ou ganache branca) — #17, #24, #47</li><li>Farofa de cookie triturado — #17 (opcional), #47</li></ul></div>\n  <p class=\"ordemgrav\"><b>📅 Ordem sugerida de gravação:</b></p>\n  <ol class=\"ordemgrav\"><li>Bloco externo &quot;mesa de madeira&quot;: #17, #23, #45 (mesmo local/luz — grava os 3 seguidos)</li><li>Bloco &quot;loja/fachada&quot;: #36, #48 (mesmo ponto externo em frente à loja)</li><li>Bloco &quot;produto em detalhe&quot;: #47, #53 (mesa/bancada + luvas + ferramentas de corte)</li><li>Bloco &quot;mesa de sobremesas&quot;: #24 (setup próprio, mais elaborado — reserva mais tempo)</li></ol>\n</div>"};
 // leva por vídeo: "1", "2", "3"... (string) — ausente = sem leva
 var CORES_LEVA = ["#2e7d32","#35648c","#7c4a9e","#b8862d","#b3402a","#158a86","#a13d78","#5c6bc0","#6d8c3f","#8a5a3c","#c0392b","#16a085"];
 function corDaLeva(n) { return CORES_LEVA[(parseInt(n) - 1) % CORES_LEVA.length]; }
@@ -2035,6 +2720,7 @@ function sincronizar() {
     salvarLevas(remoto);
     aplicarLevasNosSelects();
     renderLevasBriefing();
+    renderCreatorBriefing();
   });
 }
 function bootstrapSincronizacao() {
@@ -2052,6 +2738,7 @@ function bootstrapSincronizacao() {
       salvarLevas(remoto);
       aplicarLevasNosSelects();
       renderLevasBriefing();
+      renderCreatorBriefing();
     }
   });
 }
@@ -2073,6 +2760,7 @@ function mudarLeva(sel) {
     aplicarCorSelect(s, novaLeva);
   });
   renderLevasBriefing();
+  renderCreatorBriefing();
   var op = novaLeva ? upsertLevaRemoto(num, nome, novaLeva) : removerLevaRemoto(num);
   op.then(sincronizar);
 }
@@ -2149,6 +2837,69 @@ function renderLevasBriefing() {
     cont.appendChild(cont.querySelector('.levasecao[data-leva="' + l + '"]'));
   });
 }
+function renderCreatorBriefing() {
+  // Mesma lógica diferencial da renderLevasBriefing — nunca recria um card que não mudou.
+  var levas = lerLevas();
+  var porLeva = {};
+  Object.keys(levas).forEach(function(n) {
+    var l = levas[n];
+    (porLeva[l] = porLeva[l] || []).push(n);
+  });
+  var numsLevas = Object.keys(porLeva).sort(function(a, b) { return parseInt(a) - parseInt(b); });
+  var cont = document.getElementById("creator-container");
+
+  if (!numsLevas.length) {
+    if (!cont.querySelector(".semleva")) {
+      cont.innerHTML = '<em class="semleva">Nenhuma leva definida ainda. Vá em "🎬 Banco de vídeos" e escolha a leva de cada vídeo.</em>';
+    }
+    return;
+  }
+  if (cont.querySelector(".semleva")) cont.innerHTML = "";
+
+  // 1) remove só os cards de vídeos que perderam TODA leva
+  Array.prototype.slice.call(cont.querySelectorAll(".ccard[data-num]")).forEach(function(card) {
+    if (!levas[card.dataset.num]) card.remove();
+  });
+
+  // 2) garante a seção de cada leva e move/cria cada card no lugar certo
+  numsLevas.forEach(function(l) {
+    var nums = porLeva[l].sort(function(a, b) { return parseInt(a) - parseInt(b); });
+    var sec = cont.querySelector('.creatorsecao[data-leva="' + l + '"]');
+    if (!sec) {
+      sec = document.createElement("div");
+      sec.className = "creatorsecao";
+      sec.dataset.leva = l;
+      sec.innerHTML = '<h3 class="selsub" style="color:' + corDaLeva(l) + '">📦 Leva ' + l + ' <span class="levacount"></span></h3>' +
+        (LEVA_CHECKLISTS[l] || "") +
+        '<div class="grid" id="creatorgrid-' + l + '"></div>';
+      cont.appendChild(sec);
+    }
+    sec.querySelector(".levacount").textContent = "(" + nums.length + " vídeo" + (nums.length > 1 ? "s" : "") + ")";
+    var gridEl = sec.querySelector(".grid");
+
+    nums.forEach(function(n, idx) {
+      var existente = cont.querySelector('.ccard[data-num="' + n + '"]');
+      if (existente) {
+        if (gridEl.children[idx] !== existente) gridEl.insertBefore(existente, gridEl.children[idx] || null);
+        return;
+      }
+      var original = document.querySelector('#creator-source .ccard[data-num="' + n + '"]');
+      if (!original) return;
+      var clone = original.cloneNode(true);
+      gridEl.insertBefore(clone, gridEl.children[idx] || null);
+    });
+  });
+
+  // 3) remove seções de levas que não existem mais (já vazias, cards válidos já foram movidos)
+  Array.prototype.slice.call(cont.querySelectorAll(".creatorsecao")).forEach(function(sec) {
+    if (numsLevas.indexOf(sec.dataset.leva) === -1) sec.remove();
+  });
+
+  // 4) reordena as seções pela ordem numérica das levas
+  numsLevas.forEach(function(l) {
+    cont.appendChild(cont.querySelector('.creatorsecao[data-leva="' + l + '"]'));
+  });
+}
 function copiarLeva(l) {
   var levas = lerLevas();
   var nums = Object.keys(levas).filter(function(n) { return levas[n] === l; })
@@ -2161,6 +2912,7 @@ function copiarLeva(l) {
 }
 aplicarLevasNosSelects();
 renderLevasBriefing();
+renderCreatorBriefing();
 bootstrapSincronizacao();
 setInterval(sincronizar, 15000);
 window.addEventListener("focus", sincronizar);
