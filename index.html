@@ -2667,7 +2667,7 @@ function lerLevas() {
 function salvarLevas(o) { localStorage.setItem("hclf_levas", JSON.stringify(o)); }
 // Sincronização compartilhada via Supabase — todo mundo que abrir o link vê a mesma seleção
 var LF_SUPABASE_URL = "https://maxynljenpgmmjwufbcl.supabase.co/rest/v1/lojas_fred_levas";
-var LF_SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1heHlubGplbnBnbW1qd3VmYmNsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQzMTk0MzEsImV4cCI6MjA4OTg5NTQzMX0.TJJoqlfZFzAzw7pN39oeyF217-h284Qrgir_KP1BYE8";
+var LF_SUPABASE_ANON = "sb_publishable_rbWVM8pbbAgSfsHiWeKyCA_NJVcqokb";
 function lfHeaders(extra) {
   var h = { apikey: LF_SUPABASE_ANON, Authorization: "Bearer " + LF_SUPABASE_ANON };
   for (var k in extra) h[k] = extra[k];
